@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Palmada, la historia de un aplauso</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tu salón hace eco. Palmada lo mide con cuatro aplausos y te ayuda a arreglarlo.">
+<meta name="theme-color" content="#2a0c16">
+<meta property="og:title" content="Palmada: tu salón hace eco">
+<meta property="og:description" content="Cuatro aplausos bastan para medirlo.">
+<meta property="og:image" content="img/hero-l.webp">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/bodoni-moda.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/hanken-grotesk.woff2" crossorigin>
+<link rel="stylesheet" href="css/historia.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><a class="marca" href="#inicio">Palmada</a>
+  <nav aria-label="Capítulos"><button type="button" class="indice" aria-expanded="false" aria-controls="capitulos"><span class="cap-num">1/10</span><span class="cap-nombre">Inicio</span></button><ol id="capitulos" hidden></ol></nav>
+  <a class="boton chico" href="../index.html">Abrir la app</a><i class="avance" aria-hidden="true"></i></header>
+
+<main id="contenido">
+<section class="portada" id="inicio">
+  <div class="capa fondo"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero-p.webp" width="840" height="1300"><img src="img/hero-l.webp" width="1440" height="900" alt="Salón de escuela vacío, con pizarrón verde, muros crema y vino, y sol entrando por las ventanas" fetchpriority="high"></picture></div>
+  <div class="capa titulo"><h1>Tu salón hace&nbsp;<span class="eco">eco<i aria-hidden="true">eco</i><i aria-hidden="true">eco</i><i aria-hidden="true">eco</i></span></h1></div>
+  <div class="capa haces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="capa frente" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/front-p.webp" width="840" height="1300"><img src="img/front-l.webp" width="1440" height="900" alt=""></picture></div>
+  <div class="capa polvo" aria-hidden="true"></div>
+  <img class="avioncito" src="img/plane.webp" width="640" height="640" alt="">
+  <div class="entrada">
+    <p>Por eso a veces no se le entiende al profe. Palmada mide el eco con cuatro aplausos y te ayuda a arreglarlo.</p>
+    <div class="fila"><a class="boton" href="../index.html">Probar la app</a><a class="enlace baja" href="#vuelo">Ver la historia</a></div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-pista"></div></div>
+
+<section class="vuelo" id="vuelo" aria-labelledby="t-vuelo">
+  <div class="fija">
+    <picture class="quieta"><source media="(max-aspect-ratio: 1/1)" srcset="img/vuelo/p29.webp" width="600" height="1060"><img src="img/vuelo/l29.webp" width="1200" height="700" loading="lazy" alt="El pizarrón visto desde la última fila del salón"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <h2 id="t-vuelo" class="palabras">Siéntate hasta atrás</h2>
+    <p class="lejos" aria-hidden="true"><b id="metros">1.3</b><span>metros del profe</span></p>
+    <ol class="tramos">
+      <li><h3>Junto al pizarrón</h3><p>La voz te llega directa.</p></li>
+      <li><h3>A media clase</h3><p>Ya oyes más a los muros que al profe.</p></li>
+      <li><h3>Última fila</h3><p>Así se ve la clase desde donde la voz directa llega más débil.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="escena" id="aplauso" aria-labelledby="t-aplauso">
+  <div class="fija">
+    <h2 id="t-aplauso" class="palabras">Un aplauso por dentro</h2>
+    <figure class="maqueta">
+      <img src="img/cut.webp" width="1500" height="1200" loading="lazy" alt="El mismo salón visto desde arriba, sin techo, con veinte mesabancos">
+      <canvas aria-hidden="true"></canvas>
+      <div class="notas" aria-hidden="true"></div>
+    </figure>
+    <div class="reloj" aria-hidden="true"><b id="ms">0.00</b><span>segundos</span>
+      <svg viewBox="0 0 300 90" preserveAspectRatio="none"><path class="meta" d="M0 6L94 84"/><path class="curva" d="M0 6L294 84"/></svg></div>
+    <ol class="pasos">
+      <li><h3>Suena un aplauso</h3><p>Dura casi nada. Todo lo que oyes después ya no es el aplauso: es el salón.</p></li>
+      <li><h3>Rebota en todo</h3><p>Muros, techo y piso duros regresan el sonido una y otra vez. Los puntos muestran cómo viaja.</p></li>
+      <li><h3>Tarda en apagarse</h3><p>En este ejemplo, el eco dura <b data-d="eco">1.88</b> segundos. La norma ANSI/ASA S12.60 recomienda <b data-d="limite">0.6</b> o menos para un salón vacío de este tamaño.</p></li>
+      <li><h3>Y tapa las palabras</h3><p>En <b data-d="dificiles">17</b> de <b data-d="total">20</b> bancas la voz no llega clara. El número es la claridad, de 0 a 100. Desde 60 está bien.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="viaje" id="viaje" aria-labelledby="t-viaje">
+  <div class="fija">
+    <h2 id="t-viaje">El viaje de una palabra</h2>
+    <div class="pista" role="group" aria-label="Salón visto de lado">
+      <img class="lado" src="img/side.webp" width="2900" height="1190" loading="lazy" alt="El salón visto de lado, del pizarrón a la última fila">
+      <div class="avion"><img src="img/plane.webp" width="640" height="640" alt=""><p class="palabra" aria-hidden="true"><i>mañana</i><i>mañana</i><i>mañana</i><i>mañana</i><b>mañana</b></p></div>
+    </div>
+    <div class="ruta" aria-hidden="true"><span>Pizarrón</span><i><em></em></i><span>Última fila</span></div>
+    <ol class="paradas">
+      <li><h3>Fila 1</h3><p><b class="dato"><span data-f="0">35</span> %</b> de lo que oyes es la voz directa del profe.</p></li>
+      <li><h3>Fila 2</h3><p><b class="dato"><span data-f="1">10</span> %</b> es voz directa. El eco ya le ganó.</p></li>
+      <li><h3>Fila 3</h3><p><b class="dato"><span data-f="2">4</span> %</b> es voz directa. Las sílabas se enciman.</p></li>
+      <li><h3>Última fila</h3><p><b class="dato"><span data-f="3">2</span> %</b> es voz directa. Lo demás es eco y ruido.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="grupo" id="grupo" aria-labelledby="t-grupo">
+  <img class="picado" src="img/picado.webp" width="1800" height="220" loading="lazy" alt="">
+  <div class="cabeza"><h2 id="t-grupo" class="palabras">Pregúntale al grupo</h2><p>Toca a cada quien para escuchar la voz de la profe desde su lugar.</p>
+    <div class="modo" role="group" aria-label="Cómo está el salón"><button type="button" data-g="hoy" aria-pressed="true">Salón como está</button><button type="button" data-g="paneles" aria-pressed="false">Con paneles</button></div></div>
+  <div class="gente" id="gente"></div>
+  <p class="frase"><b>La voz dice:</b> «Abran su libro en la página sesenta y tres. El examen es el jueves, no el martes.»</p>
+  <div class="dicho" aria-live="polite"><p id="d-quien">¿Quién oye mejor?</p><p id="d-texto">Empieza por la última fila.</p></div>
+  <p class="nota">Son personajes de papel, y la voz es sintética. El eco y el ruido de cada lugar sí salen del cálculo de la app para el salón de ejemplo.</p>
+</section>
+
+<section class="crece" id="arreglo" aria-labelledby="t-arreglo">
+  <div class="fija">
+    <div class="intro-crece"><h2 class="palabras">El mismo salón, arreglado</h2></div>
+    <div class="marco"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/after-p.webp" width="840" height="1300"><img src="img/after-l.webp" width="1440" height="900" loading="lazy" alt="El salón con paneles de tela en tonos coral, ocre, vino y crema en los muros"></picture></div>
+    <div class="sobre"><h3 id="t-arreglo"><span data-d="material">39</span> m² de paneles de tela</h3>
+      <p>El eco bajaría de <span data-d="eco">1.88</span> a <span data-d="ecoPlan" data-dec="2">0.60</span> segundos y la voz llegaría clara a las <span data-d="claras">20</span> bancas. Es la estimación de la app para este ejemplo. La imagen es una recreación por computadora.</p></div>
+  </div>
+</section>
+
+<section class="compara" id="compara" aria-labelledby="t-compara">
+  <div class="cabeza"><h2 id="t-compara" class="palabras">Míralo y escúchalo</h2><p>Desliza para comparar el salón antes y después. Luego oye la misma frase en los dos: «Abran su libro en la página sesenta y tres. El examen es el jueves, no el martes.»</p></div>
+  <div class="telon">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/after-p.webp" width="840" height="1300"><img src="img/after-l.webp" width="1440" height="900" loading="lazy" alt="Salón con paneles de tela de colores"></picture>
+    <div class="antes"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/before-p.webp" width="840" height="1300"><img src="img/before-l.webp" width="1440" height="900" loading="lazy" alt="El mismo salón con los muros vacíos"></picture></div>
+    <span class="etq a">Antes</span><span class="etq b">Después</span><i class="linea" aria-hidden="true"></i>
+    <input type="range" id="telon" min="0" max="100" value="50" aria-label="Comparar antes y después">
+  </div>
+  <div class="fila centro"><button type="button" class="boton coral" data-v="hoy">Oír antes: <span data-d="eco">1.88</span> s</button><button type="button" class="boton" data-v="paneles">Oír después: <span data-d="ecoPlan" data-dec="2">0.60</span> s</button></div>
+</section>
+
+<section class="celular" id="app" aria-labelledby="t-app">
+  <div class="fija">
+    <div class="flotantes" aria-hidden="true"><img class="f2" src="img/eraser.webp" width="640" height="640" loading="lazy" alt=""><img class="f3" src="img/chalk.webp" width="640" height="640" loading="lazy" alt=""><img class="f4" src="img/pencil.webp" width="640" height="640" loading="lazy" alt=""></div>
+    <h2 id="t-app" class="palabras">Todo cabe en tu celular</h2>
+    <div class="telefono"><div class="pantallas"><img src="img/app-medir.webp" width="585" height="1266" loading="lazy" alt="Pantalla de la app para medir el salón"><img src="img/app-resultado.webp" width="585" height="1266" loading="lazy" alt="Pantalla con el resultado del eco"><img src="img/app-salon.webp" width="585" height="1266" loading="lazy" alt="Pantalla con el salón banca por banca"><img src="img/app-plan.webp" width="585" height="1266" loading="lazy" alt="Pantalla con el plan de arreglo"><img src="img/app-informe.webp" width="585" height="1266" loading="lazy" alt="Pantalla con el informe para imprimir"></div><i class="reflejo" aria-hidden="true"></i></div>
+    <ol class="funciones">
+      <li><h3>Mide</h3><p>Escribes el tamaño del salón y aplaudes cuatro veces.</p></li>
+      <li><h3>Explica</h3><p>Te dice cuánto dura el eco, con su margen de error, y si la culpa es del eco o del ruido.</p></li>
+      <li><h3>Ubica</h3><p>Te enseña qué bancas oyen mal y cuál le conviene a quien oye menos.</p></li>
+      <li><h3>Arregla</h3><p>Busca la combinación de materiales más barata con los precios de tu zona.</p></li>
+      <li><h3>Convence</h3><p>Prepara el informe y la carta para la dirección de tu escuela.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pruebas" id="pruebas" aria-labelledby="t-pruebas">
+  <i class="marco-madera" aria-hidden="true"></i>
+  <h2 id="t-pruebas" class="palabras">Comparamos sus resultados</h2>
+  <p class="intro">Simulamos cinco salones con otro programa, calculamos su eco por separado y le dimos a Palmada solo los aplausos, con ruido de fondo.</p>
+  <div class="barras" id="barras"></div>
+  <p class="clave"><span class="c1">Eco de referencia</span><span class="c2">Lo que midió Palmada</span></p>
+  <div class="cuentas">
+    <p><b data-n="38">38</b>pruebas automáticas del código</p>
+    <p><b data-n="6">6</b>frecuencias medidas en cada aplauso</p>
+    <p><b data-n="8">8</b>materiales para armar el plan</p>
+  </div>
+  <p class="nota">Son simulaciones. Todavía falta medir salones reales y compararlos con un equipo profesional.</p>
+  <div class="repisa" aria-hidden="true"><img src="img/chalk.webp" width="640" height="640" loading="lazy" alt=""><img src="img/eraser.webp" width="640" height="640" loading="lazy" alt=""></div>
+</section>
+
+<section class="toca" id="toca" aria-labelledby="t-toca">
+  <div class="cabeza"><h2 id="t-toca" class="palabras">Ahora arréglalo tú</h2>
+    <div class="modo" role="group" aria-label="Qué quieres hacer"><button type="button" data-m="jugar" aria-pressed="true">Jugar</button><button type="button" data-m="explorar" aria-pressed="false">Explorar</button></div></div>
+  <div class="tresd"><img src="img/cut.webp" width="1500" height="1200" loading="lazy" alt="Vista del salón desde arriba"><canvas tabindex="-1" aria-hidden="true"></canvas><p class="carga" role="status"></p><div class="banca"><button type="button" id="sentarse" class="boton chico">Sentarme en una banca</button><button type="button" id="oir-banca" class="boton chico coral" hidden>Oír desde aquí</button><p id="mi-banca" aria-live="polite"></p></div><div class="giros"><button type="button" data-giro="-1" aria-label="Girar el salón a la izquierda"></button><button type="button" data-giro="1" aria-label="Girar el salón a la derecha"></button></div></div>
+  <div class="lado-juego">
+    <div id="juego">
+      <p class="regla">Tienes <b>8 bloques</b> de 6 m². Baja el eco a <b><span data-d="limite">0.6</span> s</b> o menos. ¿Con cuántos puedes?</p>
+      <div class="marcador"><p><b id="j-eco"></b><span>segundos de eco</span></p><div class="medidor"><i></i><em></em></div><p class="fichitas" id="j-fichas" role="img"></p></div>
+      <div class="materiales" id="j-materiales"></div>
+      <p id="j-aviso" aria-live="polite"></p>
+      <p id="j-pista" class="nota" hidden>Pista: lo que más absorbe es el panel de tela, y luego el plafón.</p>
+      <div class="fila"><button type="button" class="boton coral" id="j-aplauso">Aplaudir</button><button type="button" class="enlace" id="j-quitar">Quitar el último</button><button type="button" class="enlace" id="j-otra">Empezar de nuevo</button></div>
+    </div>
+    <div id="explora" hidden>
+      <div class="respuesta" aria-live="polite"><h3 id="r-titulo">Empieza con un aplauso</h3><p id="r-texto">Así suena hoy este salón de ejemplo. Luego toca un muro y vuelve a aplaudir.</p></div>
+      <div class="fichas" role="group" aria-label="Objetos del salón">
+        <button type="button" data-o="aplauso">Aplaudir</button><button type="button" data-o="muro">Muro</button><button type="button" data-o="ventana">Ventana</button><button type="button" data-o="piso">Piso</button><button type="button" data-o="pizarron">Pizarrón</button><button type="button" data-o="mesabanco">Mesabanco</button><button type="button" data-o="escritorio">Escritorio</button>
+      </div>
+    </div>
+    <p class="nota">Arrastra de lado para girar el salón y toca lo que quieras. La ventana cambia la hora. Los sonidos solo empiezan cuando tocas algo.</p>
+  </div>
+</section>
+
+<section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
+  <h2 id="t-preguntas" class="palabras">Antes de que preguntes</h2>
+  <div>
+    <details><summary>¿Se graba lo que digo?</summary><p>No. El sonido se analiza en tu aparato y no se envía a ningún lado. Las mediciones que guardas se quedan en ese mismo aparato.</p></details>
+    <details><summary>¿Qué tan exacto es?</summary><p>En cinco salones simulados, el error fue menor a 2 %. En salones reales todavía no se ha comparado con equipo profesional, así que úsalo como guía.</p></details>
+    <details><summary>¿Cuánto cuesta arreglar un salón?</summary><p>Depende del material y de tu zona. La app no inventa precios: tú los escribes y ella busca la combinación más barata.</p></details>
+    <details><summary>¿Necesito internet?</summary><p>Solo la primera vez que la abres. Después también funciona sin conexión.</p></details>
+    <details><summary>¿Puedo usar cualquier material?</summary><p>Usa materiales que no se quemen fácil y no tapes salidas, ventanas ni ventilación. Consúltalo con la dirección antes de colgar algo.</p></details>
+  </div>
+</section>
+
+<section class="cierre" id="cierre">
+  <img class="picado" src="img/picado.webp" width="1800" height="220" loading="lazy" alt="">
+  <div class="capa"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/end-p.webp" width="840" height="1300"><img src="img/end-l.webp" width="1440" height="900" loading="lazy" alt="Un celular con la app sobre la paleta de un mesabanco, con el pizarrón al fondo y luz de la tarde"></picture><div class="ondas" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <div class="final"><h2 class="palabras">Aplaude. Tu salón te va a contestar.</h2><div class="fila"><a class="boton grande" href="../index.html">Medir mi salón</a><button type="button" class="enlace" id="compartir">Compartir esta página</button></div><p>Gratis, en español e inglés, sin crear cuenta.</p></div>
+</section>
+</main>
+
+<footer>
+  <p>Palmada es un proyecto de Gabriel, estudiante de preparatoria en México, para el hackatón Cosmo Hacks 2026.</p>
+  <p>El salón de esta página no existe: está modelado y fotografiado por computadora, y sus alumnos son de papel. Usa las medidas del ejemplo de la app (8 × 7 × 3 m, con 30 alumnos sentados). Sus números salen del motor de la app. La idea, el código y las imágenes se hicieron con ayuda de Claude, una inteligencia artificial.</p>
+  <details><summary>Créditos y licencias</summary><ul>
+    <li>Luz del cielo: HDRI de Poly Haven, en la versión reducida del paquete @pmndrs/assets. Licencia CC0.</li>
+    <li>Jardín detrás de las ventanas: el mismo HDRI.</li>
+    <li>Recorrido hasta la última fila, alumnos de papel, papel picado, carteles, salón, mesabancos, texturas y objetos: diseñados para esta página en Blender 5.3 y fotografiados con Cycles.</li>
+    <li>Animación: GSAP y ScrollTrigger, licencia estándar sin costo de GreenSock.</li>
+    <li>3D interactivo: Three.js, licencia MIT.</li>
+    <li>Letras: Bodoni Moda, Hanken Grotesk y Gochi Hand (en el pizarrón), licencia SIL Open Font.</li>
+    <li>Absorción de materiales: base de datos de pyroomacoustics, licencia MIT.</li>
+  </ul></details>
+</footer>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script>
+<script type="module" src="js/historia.js"></script>
+</body>
+</html>

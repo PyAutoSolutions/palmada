@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Palmada</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Clap in your classroom, see which desks can't hear the teacher clearly, and plan the repair.">
+<meta name="theme-color" content="#3f0f20">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/hanken-grotesk.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#home">Palmada</a>
+    <p id="status" class="status"></p>
+    <button id="lang" class="link" type="button"></button>
+  </div>
+  <nav id="nav"><a href="#home" data-t="navHome">Medir</a><a href="#result" data-t="navResult">Resultado</a><a href="#room" data-t="navRoom">Salón</a><a href="#plan" data-t="navPlan">Plan</a><a href="#listen" data-t="navListen">Escuchar</a><a href="#noise" data-t="navNoise">Ruido</a><a href="#school" data-t="navSchool">Escuela</a><a href="#report" data-t="navReport">Informe</a><a href="#method" data-t="navMethod">Método</a></nav>
+</header>
+
+<main id="main">
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="intro">
+      <h1 data-t="title">¿Se entiende al profe desde la última fila?</h1>
+      <p class="lead" data-t="lead">Cuatro aplausos y un celular bastan para medir el eco de un salón, ver qué bancas oyen mal y calcular cómo arreglarlo.</p>
+      <div class="row"><a class="btn light" href="#measure" id="go" data-t="start">Medir mi salón</a><a class="btn line" href="#result" data-t="example">Explorar el ejemplo</a></div>
+    </div>
+    <figure><canvas id="scene" class="scene" tabindex="0" role="img"></canvas><figcaption data-t="sceneHelp">Los puntos son el sonido, 14 veces más lento. Arrastra para girar el salón.</figcaption></figure>
+  </div>
+  <div class="page two" id="measure">
+    <form id="form" autocomplete="off">
+      <h2 data-t="stepRoom">Datos del salón</h2>
+      <p data-t="stepRoomHelp">Mide con cinta o a pasos: un paso largo es más o menos un metro.</p>
+      <label><span data-t="name">Nombre</span><input id="name" maxlength="40" data-t-ph="namePlaceholder"></label>
+      <div class="three">
+        <label><span data-t="length">Largo (m)</span><input id="length" type="number" inputmode="decimal" min="2" max="40" step="0.1" value="8"></label>
+        <label><span data-t="width">Ancho (m)</span><input id="width" type="number" inputmode="decimal" min="2" max="40" step="0.1" value="7"></label>
+        <label><span data-t="height">Alto (m)</span><input id="height" type="number" inputmode="decimal" min="2" max="15" step="0.1" value="3"></label>
+      </div>
+    </form>
+    <div>
+      <h2 data-t="stepClap">Cuatro aplausos</h2>
+      <ol id="tips" class="tips"><li>Vacía el salón y cierra puertas y ventanas.</li><li>Deja el celular en una banca, a unos 3 metros de ti.</li><li>Aplaude fuerte cada vez que la pantalla se ponga roja y quédate en silencio.</li></ol>
+      <div class="row">
+        <button id="record" class="btn" type="button" data-t="record">Empezar a medir</button>
+        <label class="btn line file"><span data-t="upload">Usar un audio ya grabado</span><input id="file" type="file" accept="audio/*,video/*"></label>
+      </div>
+      <p id="error" class="alert" role="alert" hidden></p>
+      <p class="small" data-t="privacy">El sonido se analiza en tu celular. Nunca se envía.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-result" hidden>
+  <div class="banner"><div>
+    <h1 id="headline" tabindex="-1"></h1>
+    <p id="margin"></p><p id="quality"></p>
+    <ul id="warnings" class="alerts"></ul>
+    <button id="save" class="btn light" type="button" data-t="save">Guardar medición</button>
+  </div></div>
+  <div class="page">
+    <div class="two">
+      <div><h2 data-t="diagTitle">Diagnóstico</h2><p id="diagText" class="strong"></p><div id="diag" class="bars"></div><p id="diagNote" class="small"></p></div>
+      <figure><h2 data-t="curveTitle">Cómo se apaga el sonido</h2><svg id="curve" class="chart" role="img"></svg><figcaption id="curveNote"></figcaption></figure>
+    </div>
+    <div class="two">
+      <figure><h2 data-t="bandTitle">Eco por frecuencia</h2><svg id="bands" class="chart" role="img"></svg><figcaption data-t="bandNote">Los aplausos tienen poco sonido grave, así que 125 y 250 Hz son menos precisos.</figcaption></figure>
+      <figure><h2 data-t="spectroTitle">Radiografía de un aplauso</h2><canvas id="spectro" class="spectro" role="img"></canvas><figcaption id="spectroNote"></figcaption></figure>
+    </div>
+    <h2 data-t="paramTitle">Parámetros acústicos</h2><p data-t="paramNote">Promedio de 500, 1000 y 2000 Hz.</p>
+    <dl id="params" class="params"></dl>
+  </div>
+</section>
+
+<section class="view" id="v-room" hidden>
+  <div class="banner wide"><div>
+    <h1 data-t="roomTitle">El salón, banca por banca</h1>
+    <p id="roomText"></p>
+    <canvas id="scene2" class="scene tall" tabindex="0" role="img"></canvas>
+    <div class="row">
+      <div class="seg dark" role="group"><button type="button" data-side="before" data-t="before">Como está</button><button type="button" data-side="after" data-t="after">Con el plan</button></div>
+      <button id="clapAgain" class="btn line" type="button" data-t="clapAgain">Repetir aplauso</button>
+    </div>
+  </div></div>
+  <div class="page two">
+    <div>
+      <svg id="map" class="map"></svg>
+      <ul id="legend" class="legend"></ul>
+      <p class="small" data-t="mapHelp">Toca una banca para ver su detalle. Arrastra al profe, o muévelo con las flechas del teclado.</p>
+      <button id="resetTeacher" class="link" type="button" data-t="resetTeacher">Regresar al centro</button>
+    </div>
+    <div>
+      <div id="deskCard" class="card"><h2 id="deskName"></h2><p id="deskInfo"></p><a class="btn" href="#listen" data-t="hearDesk">Escuchar desde aquí</a></div>
+      <p id="bestSeat"></p>
+      <h2 data-t="class">Durante la clase</h2>
+      <fieldset><legend data-t="noise">Ruido de fondo</legend><div class="seg"><label><input type="radio" name="noise" value="quiet"><span data-t="quiet">Silencio</span></label><label><input type="radio" name="noise" value="normal" checked><span data-t="normal">Algo de ruido</span></label><label><input type="radio" name="noise" value="loud"><span data-t="loud">Mucho ruido</span></label></div></fieldset>
+      <fieldset><legend data-t="voice">Voz del profe</legend><div class="seg"><label><input type="radio" name="voice" value="normal"><span data-t="vNormal">Normal</span></label><label><input type="radio" name="voice" value="raised" checked><span data-t="vRaised">Fuerte</span></label><label><input type="radio" name="voice" value="amplified"><span data-t="vAmplified">Micrófono</span></label></div></fieldset>
+      <label><span class="pair"><span data-t="students">Alumnos sentados</span><output id="studentsText"></output></span><input id="students" type="range" min="0" max="60" step="1" value="30"></label>
+      <p id="studentsNote" class="small"></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-plan" hidden>
+  <div class="banner"><div><h1 data-t="planTitle">Plan de arreglo</h1><p id="planLead"></p><dl id="planOut" class="figures"></dl></div></div>
+  <div class="page" id="planBody">
+    <div class="solver">
+      <fieldset><legend data-t="goal">Qué buscas</legend><div class="seg"><label><input type="radio" name="goal" value="area" checked><span data-t="goalArea">Usar menos material</span></label><label><input type="radio" name="goal" value="cost"><span data-t="goalCost">Gastar menos</span></label></div></fieldset>
+      <label><span data-t="budget">Presupuesto (opcional)</span><input id="budget" type="number" inputmode="decimal" min="0" step="100"></label>
+      <button id="solve" class="btn" type="button" data-t="solve">Calcular el mejor plan</button>
+      <button id="clear" class="btn line" type="button" data-t="clear">Vaciar</button>
+    </div>
+    <p id="planMsg" class="alert" role="status" hidden></p>
+    <div id="materials" class="materials"></div>
+    <p id="fits" class="small"></p>
+    <div class="two">
+      <figure><h2 data-t="planBands">Eco por frecuencia, antes y después</h2><svg id="bands2" class="chart" role="img"></svg><figcaption data-t="planBandsNote">Rojo: como está. Verde: con el plan.</figcaption></figure>
+      <p class="card" data-t="safety">Es una estimación. Empieza con una parte y vuelve a medir. Usa materiales que no se quemen fácil y no tapes salidas ni ventilación.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-listen" hidden>
+  <div class="banner"><div>
+    <h1 data-t="listenTitle">Escúchalo desde cualquier banca</h1><p data-t="listenHelp">Usa audífonos. La voz es la misma; solo cambia el salón.</p><p id="listenFrom"></p>
+    <div class="players">
+      <button type="button" data-hear="dry"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-t="hearDry">Junto al profe</span></button>
+      <button type="button" data-hear="before"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-t="hearBefore">En la banca, como está</span></button>
+      <button type="button" data-hear="after"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span data-t="hearAfter">En la banca, con el plan</span></button>
+    </div>
+    <div class="row"><button id="own" class="btn line" type="button" data-t="ownVoice">Grabar mi voz (6 s)</button><span id="voiceNote"></span></div>
+  </div></div>
+  <div class="page"><div class="test">
+    <h2 data-t="testTitle">Prueba de escucha</h2><p data-t="testHelp">Oirás 12 frases: 6 en el salón como está y 6 con el plan, revueltas. Elige la palabra que oíste.</p>
+    <div id="test" aria-live="polite"></div>
+    <button id="testStart" class="btn" type="button" data-t="testStart">Empezar la prueba</button>
+    <p class="small" data-t="testNote">Son pocas frases y una voz sintética: sirve para sentir la diferencia, no para medir el oído de nadie.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-noise" hidden>
+  <div id="board" class="board" data-level="off">
+    <h1 data-t="noiseTitle">Semáforo de ruido</h1>
+    <p id="noiseWord" class="word" aria-live="polite"></p>
+    <p id="noiseValue"></p>
+    <svg id="noiseChart" aria-hidden="true"></svg>
+    <div class="row"><button id="noiseToggle" class="btn light" type="button"></button><button id="noiseFull" class="btn line" type="button" data-t="noiseFull">Pantalla completa</button></div>
+  </div>
+  <div class="page two">
+    <div><p data-t="noiseHelp">Proyéctalo durante el trabajo en equipo. Primero mide 3 segundos de silencio y luego avisa cuando el grupo se pasa.</p><p id="noiseStats" class="strong"></p><p id="noiseError" class="alert" role="alert" hidden></p></div>
+    <div><label><span class="pair"><span data-t="noiseLimit">Avisar a partir de</span><output id="noiseLimitText"></output></span><input id="noiseLimit" type="range" min="8" max="40" step="1" value="22"></label><p class="small" data-t="noiseNote">Un celular no es un sonómetro: por eso compara contra el silencio de tu salón y no da decibeles absolutos.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-school" hidden>
+  <div class="banner"><div><h1 data-t="schoolTitle">Toda la escuela</h1><p id="schoolSum"></p></div></div>
+  <div class="page">
+    <p data-t="schoolHelp">Los salones que más se pasan del límite van primero. Mide de nuevo el mismo salón, con el mismo nombre, para comprobar un arreglo.</p>
+    <p id="schoolEmpty" class="card" data-t="schoolEmpty">Todavía no hay mediciones guardadas. Mide un salón y guárdalo desde Resultado.</p>
+    <ul id="saved" class="saved"></ul>
+    <div class="row">
+      <button id="csv" class="btn line" type="button" data-t="exportCsv">Descargar tabla (CSV)</button>
+      <button id="backup" class="btn line" type="button" data-t="exportJson">Descargar respaldo</button>
+      <label class="btn line file"><span data-t="importJson">Cargar respaldo</span><input id="restore" type="file" accept=".json,application/json"></label>
+    </div>
+    <p id="schoolMsg" role="status"></p>
+  </div>
+</section>
+
+<section class="view" id="v-report" hidden>
+  <div class="page">
+    <button id="print" class="btn noprint" type="button" data-t="print">Imprimir o guardar en PDF</button>
+    <article id="paper" class="paper"></article>
+    <div class="noprint letter">
+      <h2 id="letterTitle" data-t="letterTitle">Carta para la dirección</h2><p data-t="letterHelp">Revisa los datos, ponle tu nombre y entrégala con el informe.</p>
+      <textarea id="letter" rows="4" aria-labelledby="letterTitle"></textarea>
+      <button id="copy" class="btn" type="button" data-t="copy">Copiar carta</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-method" hidden>
+  <div class="page">
+    <h1 data-t="methodTitle">Cómo funciona y qué tan exacto es</h1>
+    <ol id="method" class="method"></ol>
+    <div class="two">
+      <div><h2 data-t="formulas">Fórmulas</h2><dl class="formulas">
+        <dt>RT = 0.161 · V / A</dt><dd data-t="fSabine">Sabine: V es el volumen y A la absorción.</dd>
+        <dt>m(F) = 1 / √(1 + (2πF·RT / 13.8)²)</dt><dd data-t="fMod">Cuánto sobrevive el ritmo de la voz, a F cambios por segundo.</dd>
+        <dt>C50 = 10 · log₁₀(E₀₋₅₀ / E₅₀₋∞)</dt><dd data-t="fClarity">Claridad: energía antes y después de 50 ms.</dd>
+      </dl></div>
+      <div><h2 data-t="limitsTitle">Límites</h2><ul id="limits" class="plain"></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><p data-t="offline">Funciona sin internet después de abrirla una vez. Código abierto, licencia MIT.</p><p><a href="historia/index.html" data-t="story">La historia de un aplauso</a></p></footer>
+
+<div id="stage" class="stage" role="dialog" aria-modal="true" aria-live="assertive" hidden>
+  <div id="dots" class="dots" aria-hidden="true"></div>
+  <p id="stageText"></p>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  <button id="cancel" class="btn light" type="button" data-t="stop">Cancelar</button>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "palmada",
+  "version": "1.0.0",
+  "description": "Clap once, see which desks can't understand the teacher, and fix the room.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}

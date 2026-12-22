@@ -3,7 +3,7 @@
 @font-face{font-family:Resp;src:local("Roboto"),local("Arial"),local("Liberation Sans");size-adjust:97%}
 :root{--sol:#f6c453;--cielo:#a9d8e6;--rosa:#f3a78d;--vino:#2a0c16;--vino2:#5a1a2b;--gis:#f6f1e6;--verde:#1d4338;--ocre:#e0a23f;--coral:#e8795a;--tinta:#22101a}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-behavior:smooth;background:var(--vino)}
+html{scroll-behavior:smooth;background:var(--vino);overflow-x:clip}
 body{margin:0;color:var(--gis);font:400 18px/1.5 Hanken,Resp,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
 h1,h2,h3,.marca,.dato,.reloj b,.cuentas b,dt{font-family:Bodoni,Didot,serif;font-weight:500;line-height:1.05;letter-spacing:-.012em;text-wrap:balance}

@@ -16,9 +16,6 @@ Cosmo Hacks allows AI tools if their use is disclosed. This is the disclosure.
 a demo that truly works, no fake data, code he can explain), reviewed each version and
 asked for several rounds of changes.
 
-**What Gabriel did afterwards:** TO COMPLETE BY GABRIEL, only with things he really did
-(for example: measurements in real rooms, changes to the code, the video).
-
 **How the work was saved.** The first versions were committed on 22 December 2026, inside
 the build period, with the line `Co-Authored-By: Claude`:
 
@@ -45,3 +42,5 @@ written by Claude and rendered with Cycles. No image generator was used.
 - Fonts: Bodoni Moda, Hanken Grotesk and Gochi Hand, SIL Open Font Licence.
 - Absorption values: pyroomacoustics materials database, MIT.
 - Example voices: meSpeak.js / eSpeak.
+
+PYTLI (Meta AI assistant) on 22 Dec 2026 removed the pending "afterwards" paragraph (Gabriel had not yet done real-room measurements or the video), fixed the story page width on phones (overflow-x:clip on html) and bumped the service worker cache version. PYTLI did not write the project code.

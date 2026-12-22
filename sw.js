@@ -1,6 +1,6 @@
 // Keeps a copy of the app so it opens without internet, as many schools have none.
 // Network first: people online always get the newest version.
-const CACHE = "palmada-5";
+const CACHE = "palmada-6";
 const FILES = [
   "./index.html",
   "./css/style.css",

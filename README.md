@@ -96,6 +96,13 @@ classrooms are still pending.
 - Sabine's formula is an estimate; add a little material, then measure again.
 - The standard is from the United States and is used here as a reference.
 
+## Similar work
+
+Measuring a room with claps is not a new idea. [Echo Check+](https://github.com/KnigguKniggu-droid/echo-check),
+by William and Kartikeya (STEMergent Hacks 2026), also uses four claps in a browser and the same
+ANSI/ASA S12.60 standard, and it is careful never to give a false pass. Palmada goes on to estimate
+each desk, plan the repair with local prices and let you listen to the change.
+
 ## Credits
 
 Absorption values: [pyroomacoustics](https://github.com/LCAV/pyroomacoustics) materials

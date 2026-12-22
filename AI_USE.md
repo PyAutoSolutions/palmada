@@ -44,3 +44,5 @@ written by Claude and rendered with Cycles. No image generator was used.
 - Example voices: meSpeak.js / eSpeak.
 
 PYTLI (Meta AI assistant) on 22 Dec 2026 removed the pending "afterwards" paragraph (Gabriel had not yet done real-room measurements or the video), fixed the story page width on phones (overflow-x:clip on html) and bumped the service worker cache version. PYTLI did not write the project code.
+
+The demo video was also made with AI: its narration is a disclosed computer voice, not Gabriel's voice. The submitted video is https://youtu.be/NIz_ALiSduA (unlisted).
